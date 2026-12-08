@@ -1678,62 +1678,9 @@ window.addEventListener('DOMContentLoaded', function(){
       scripts.forEach(function(sc){
         let code = sc.textContent || '';
         code = code.replace(
-          /const WV_CONFIG_BASE_IMPORTADA = {
-  "app": "WV Argolas Neon",
-  "versao": "jogo-final-corrigido-v3-menu-perda",
-  "totalFases": 1200,
-  "exportadoEm": "2026-05-03T18:45:12.538Z",
-  "editorCfg": {
-    "fase": 1,
-    "autoDificuldade": true,
-    "tamanho": 5250,
-    "velocidade": 126,
-    "amp": 36,
-    "freq": 53,
-    "forma": "onda",
-    "linhaCor": "#000000",
-    "linhaGlow": 25,
-    "linhaW": 8,
-    "baseY": 53,
-    "argolaCor": "#000000",
-    "raio": 55,
-    "furo": 44,
-    "rot": 13,
-    "bgTipo": "jogo",
-    "bgDark": 40,
-    "bgSpeed": 25,
-    "bgData": "",
-    "moedas": 23,
-    "obs": 14,
-    "abertura": 140,
-    "clima": ""
-  },
-  "save": {
-    "fase": 1,
-    "moedas": 10000,
-    "skin": "cyan",
-    "dificuldade": 2,
-    "fundo": "temas",
-    "compradas": [
-      "cyan",
-      "rainbow",
-      "void",
-      "fire"
-    ]
-  },
-  "textosCfg": {
-    "nomeJogo": "WV ARGOLAS NEON",
-    "subtitulo": "Toque na tela para pular e manter a linha dentro do buraco da argola, igual ao Circle.",
-    "rodape": "@wv.curiosidades",
-    "lojaTitulo": "Loja de Argolas",
-    "lojaTexto": "Compre novas argolas com as moedas coletadas.",
-    "msgInstagram": "segue lá @wv.curiosidades",
-    "botaoComecar": "COMEÇAR",
-    "botaoLoja": "LOJA DE ARGOLAS",
-    "botaoEditor": "PAINEL EDITOR DO JOGO",
-    "botaoBaixar": "SALVAR E BAIXAR JOGO HTML"
-  }
-};
+          /const WV_CONFIG_BASE_IMPORTADA = \{[\s\S]*?\n\};/,
+          function(){ return 'const WV_CONFIG_BASE_IMPORTADA = ' + JSON.stringify(pacoteAtual, null, 2) + ';'; }
+        );
         code = code.replace(
           /const editorPadrao = \{[\s\S]*?\};/,
           'const editorPadrao = ' + JSON.stringify(pacoteAtual.editorCfg, null, 2) + ';'
